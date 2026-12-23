@@ -1,0 +1,68 @@
+# Copy values into environment variables or a local gitignored .env file.
+# NEVER commit real passwords, JWT secrets, or API keys.
+
+server:
+  port: 8080
+
+spring:
+  application:
+    name: lovable-builder-backend
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/lovable_builder
+    username: "<YOUR_DB_USERNAME>"
+    password: "<YOUR_DB_PASSWORD>"
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+
+springdoc:
+  swagger-ui:
+    enabled: true
+
+app:
+  jwt:
+    # Generate with: openssl rand -base64 32
+    secret-key: "<YOUR_BASE64_256BIT_JWT_SECRET_KEY>"
+    issuer: lovable-builder-api
+    access-expiration-ms: 900000
+    refresh-expiration-ms: 604800000
+
+  cors:
+    allowed-origins: "http://localhost:5173"
+
+  storage:
+    provider: local
+    local-root: ./data/project-files
+    max-file-size-bytes: 2097152
+    minio-endpoint: "<YOUR_MINIO_ENDPOINT>"
+    minio-access-key: "<YOUR_MINIO_ACCESS_KEY>"
+    minio-secret-key: "<YOUR_MINIO_SECRET_KEY>"
+    minio-bucket: "<YOUR_MINIO_BUCKET>"
+
+  billing:
+    provider: mock
+    stripe-secret-key: "<YOUR_STRIPE_SECRET_KEY>"
+    stripe-webhook-secret: "<YOUR_STRIPE_WEBHOOK_SECRET>"
+    success-url: "http://localhost:5173/billing?status=success"
+    cancel-url: "http://localhost:5173/billing?status=cancel"
+    portal-return-url: "http://localhost:5173/billing"
+
+  ai:
+    # Set provider to "gemini" with a real key to generate custom websites via Gemini
+    provider: mock
+    api-key: "<YOUR_GEMINI_API_KEY>"
+    base-url: "https://generativelanguage.googleapis.com"
+    model: "gemini-2.5-flash"
+
+  preview:
+    provider: sandbox
+    base-url: "http://localhost:8080/api/projects"
